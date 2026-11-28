@@ -324,9 +324,10 @@ const MOL = (() => {
     const groups = new Map();
     bondAngles(mol).forEach(x => {
       const key = x.angle.toFixed(1);
-      groups.set(key, (groups.get(key)||0) + 1);
+      if(!groups.has(key)) groups.set(key, {angle:+key, count:0, centre:x.centre, a:x.a, b:x.b});
+      groups.get(key).count++;
     });
-    return [...groups.entries()].map(([a,c]) => ({angle:+a, count:c})).sort((x,y)=>x.angle-y.angle);
+    return [...groups.values()].sort((x,y)=>x.angle-y.angle);
   }
 
   const ATOMIC_MASS = {H:1.008, C:12.011, N:14.007, O:15.999, F:18.998, S:32.06};
