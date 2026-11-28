@@ -409,7 +409,7 @@ function labelSprite(text, color){
   cx.fillText(text, 48, 52);
   const tex = new THREE.CanvasTexture(cv);
   const spr = new THREE.Sprite(new THREE.SpriteMaterial({map:tex, transparent:true, depthWrite:false, depthTest:false}));
-  spr.scale.setScalar(0.62);
+  spr.scale.setScalar(0.5);
   return spr;
 }
 
@@ -432,7 +432,7 @@ function build(){
 
   atoms.forEach(a => {
     const el = ELEMENTS[a.el] || ELEMENTS.C;
-    const rad = (state.space ? el.r : el.r*0.34) * state.atom;
+    const rad = (state.space ? el.r : el.r*0.22) * state.atom;
     const mesh = new THREE.Mesh(sphereGeo, new THREE.MeshStandardMaterial({
       color: el.color, roughness: state.space ? .55 : .34, metalness: .22,
       transparent: state.space, opacity: state.space ? .92 : 1
@@ -450,7 +450,7 @@ function build(){
   // frame
   let maxR = 0;
   atoms.forEach(a => { maxR = Math.max(maxR, Math.hypot(a.p.x-cx, a.p.y-cy, a.p.z-cz)); });
-  const want = maxR*2.6 + 1.4;
+  const want = maxR*4.6 + 2.4;
   const dirv = camera.position.clone().normalize();
   if(!controls._framed){ controls._framed = true; }
   camera.position.copy(dirv.multiplyScalar(want));
